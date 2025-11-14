@@ -1,0 +1,78 @@
+package testNGDemos;
+
+import org.testng.annotations.Test;
+import org.testng.annotations.BeforeClass;
+
+import java.time.Duration;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import org.testng.annotations.AfterClass;
+
+public class NewTest1 {
+	WebDriver driver;
+  
+	@Test(priority=1)
+ 
+      public void Login_functionality() throws InterruptedException {
+	  WebDriverWait wait =new WebDriverWait(driver, Duration.ofSeconds(7));
+      WebElement un =wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//a[@id='menuUserLink']")));
+      un.click();
+      WebDriverWait waits =new WebDriverWait(driver, Duration.ofSeconds(7));
+      WebElement uns =wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//input[@name='username']")));
+      uns.sendKeys("akashsingh");
+      driver.findElement(By.xpath("//input[@name='password']")).sendKeys("akashS31");
+	  Thread.sleep(5000);
+	  driver.findElement(By.xpath("//button[@id='sign_in_btn']")).click();
+	  Thread.sleep(2000);
+  }
+	
+    @Test(priority=2)
+    public void Product() throws InterruptedException {
+    	driver.findElement(By.xpath("//div[@id='headphonesImg']")).click();
+		Thread.sleep(4000);
+		driver.findElement(By.xpath("//img[@id='15']")).click();
+        Thread.sleep(5000);
+        driver.findElement(By.xpath("//div[@class='plus']")).click();
+        Thread.sleep(2000);
+        driver.findElement(By.xpath("//button[@name='save_to_cart']")).click();
+        Thread.sleep(2000);
+        driver.findElement(By.xpath("//a[@id='shoppingCartLink']")).click();
+        Thread.sleep(2000);
+        driver.findElement(By.xpath("//button[@id='checkOutPopUp']")).click();
+        Thread.sleep(2000);
+        driver.findElement(By.xpath("//button[text()='NEXT']")).click();
+        Thread.sleep(2000);
+        driver.findElement(By.xpath("//input[@name='safepay_username']"));
+        Thread.sleep(2000);
+        driver.findElement(By.xpath("//input[@name='safepay_password']"));
+        Thread.sleep(2000);
+        driver.findElement(By.xpath("//button[text()='PAY NOW']")).click();
+        Thread.sleep(2000);
+        driver.findElement(By.xpath("//a[text()='HOME']")).click();
+        Thread.sleep(2000);
+        driver.findElement(By.xpath("//span[text()='akashsingh']")).click();
+        Thread.sleep(2000);
+        driver.findElement(By.xpath("//label[text()='Sign out']")).click();
+        Thread.sleep(2000);
+    }
+     
+      
+   
+  @BeforeClass
+  
+  public void beforeClass() {
+	  driver=new ChromeDriver();
+	  driver.get("https://www.advantageonlineshopping.com/#/");
+  }
+
+  @AfterClass
+  public void afterClass() {
+	  driver.close();
+  }
+
+}

@@ -1,0 +1,154 @@
+package akash_pro;
+
+import java.time.Duration;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import org.testng.Assert;
+
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
+
+public class advantage {
+	WebDriver driver;
+	
+	@When("user navigates to website")
+	public void user_navigates_to_website() {
+	    driver=new ChromeDriver();
+	    driver.get("https://www.advantageonlineshopping.com/#/");
+	}
+	@When("user clicks on profile button")
+	public void user_clicks_on_profile_button() {
+		WebDriverWait wait =new WebDriverWait(driver, Duration.ofSeconds(7));
+        WebElement un =wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//a[@id='menuUserLink']")));
+        un.click();
+	}
+
+
+	@When("the user enters username")
+	public void the_user_enters_username() throws InterruptedException {
+		WebDriverWait waits =new WebDriverWait(driver, Duration.ofSeconds(7));
+        WebElement uns =waits.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//input[@name='username']")));
+        uns.sendKeys("akashsingh");
+        Thread.sleep(2000);
+	}
+
+	@When("the user enters password")
+	public void the_user_enters_password() throws InterruptedException {
+		driver.findElement(By.xpath("//input[@name='password']")).sendKeys("akashS31");
+		 Thread.sleep(2000);
+	}
+
+	@When("the user clicks on the Sign In button")
+	public void the_user_clicks_on_the_sign_in_button() throws InterruptedException {
+		driver.findElement(By.xpath("//button[@id='sign_in_btn']")).click();
+		Thread.sleep(2000);
+	}
+
+	@Then("the user should be logged in successfully")
+	public void the_user_should_be_logged_in_successfully() {
+		   String exp="dvantage";
+		    String act=driver.findElement(By.xpath("//span[text()='dvantage']")).getText();	
+		    Assert.assertEquals(act, exp);
+		    System.out.println("Logged In Successfully");
+	}
+
+	@When("the user clicks on the Headphones category")
+	public void the_user_clicks_on_the_headphones_category() throws InterruptedException {
+		driver.findElement(By.xpath("//div[@id='headphonesImg']")).click();
+		Thread.sleep(2000);
+	}
+
+	@When("the user selects a headphone product")
+	public void the_user_selects_a_headphone_product() throws InterruptedException {
+		driver.findElement(By.xpath("//img[@id='15']")).click();
+        Thread.sleep(2000);
+	}
+
+	@When("the user increases the quantity by one")
+	public void the_user_increases_the_quantity_by_one() throws InterruptedException {
+		driver.findElement(By.xpath("//div[@class='plus']")).click();
+        Thread.sleep(2000);
+	}
+
+	@When("the user adds the product to the cart")
+	public void the_user_adds_the_product_to_the_cart() throws InterruptedException {
+		 driver.findElement(By.xpath("//button[@name='save_to_cart']")).click();
+	        Thread.sleep(2000);
+	}
+
+	@When("the user opens the shopping cart")
+	public void the_user_opens_the_shopping_cart() throws InterruptedException {
+		 driver.findElement(By.xpath("//a[@id='shoppingCartLink']")).click();
+	        Thread.sleep(2000);
+	}
+
+	@When("the user proceeds to checkout")
+	public void the_user_proceeds_to_checkout() throws InterruptedException {
+		 driver.findElement(By.xpath("//button[@id='checkOutPopUp']")).click();
+	        Thread.sleep(2000);
+	}
+
+	@When("the user clicks on the NEXT button")
+	public void the_user_clicks_on_the_next_button() throws InterruptedException {
+		 driver.findElement(By.xpath("//button[text()='NEXT']")).click();
+	        Thread.sleep(2000);
+	}
+
+	@When("the user enters SafePay username and password")
+	public void the_user_enters_safe_pay_username_and_password() throws InterruptedException {
+		driver.findElement(By.xpath("//input[@name='safepay_username']"));
+        Thread.sleep(2000);
+        driver.findElement(By.xpath("//input[@name='safepay_password']"));
+        Thread.sleep(2000);
+	}
+
+	@When("the user clicks on PAY NOW")
+	public void the_user_clicks_on_pay_now() throws InterruptedException {
+		 driver.findElement(By.xpath("//button[text()='PAY NOW']")).click();
+	        Thread.sleep(2000);
+	}
+
+	@Then("the order should be placed successfully")
+	public void the_order_should_be_placed_successfully() {
+		  String exp="Thank you for buying with Advantage";
+		    String act=driver.findElement(By.xpath("//span[text()='Thank you for buying with Advantage']")).getText();	
+		    Assert.assertEquals(act, exp);
+		    System.out.println("Thank you for buying with Advantage");
+	}
+
+	@When("the user clicks on HOME")
+	public void the_user_clicks_on_home() throws InterruptedException {
+		 driver.findElement(By.xpath("//a[text()='HOME']")).click();
+	        Thread.sleep(2000);
+	}
+
+	@Then("the user should return to the homepage")
+	public void the_user_should_return_to_the_homepage() {
+	 System.out.println("User should return to HomePage");
+	}
+
+	@When("the user clicks on the username dropdown")
+	public void the_user_clicks_on_the_username_dropdown() throws InterruptedException {
+		 driver.findElement(By.xpath("//span[text()='akashsingh']")).click();
+	        Thread.sleep(2000);
+	}
+
+	@When("the user clicks on Sign out")
+	public void the_user_clicks_on_sign_out() throws InterruptedException {
+		  driver.findElement(By.xpath("//label[text()='Sign out']")).click();
+	        Thread.sleep(2000);
+	}
+
+	@Then("the user should be logged out successfully")
+	public void the_user_should_be_logged_out_successfully() {
+		  System.out.println("User as logged out sucessfully");
+		driver.close();
+	}
+
+
+}
